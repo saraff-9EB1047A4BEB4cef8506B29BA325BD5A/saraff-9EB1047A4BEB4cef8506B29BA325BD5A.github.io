@@ -1,6 +1,6 @@
 [All products](../../) / [Saraff.Twain.NET](../#samples)
 # Saraff.Twain.NET CS Samples
-Download [Saraff.Twain.Samples.zip](https://goo.gl/doYrzd) Simple, Advanced and Console samples
+Download [Saraff.Twain.Sample1.WinForms.zip]({% link download/Saraff.Twain.Sample1.WinForms.zip %}), [Saraff.Twain.Sample2.WinForms.zip]({% link download/Saraff.Twain.Sample2.WinForms.zip %}) and [Saraff.Twain.Sample3.Console.zip]({% link download/Saraff.Twain.Sample3.Console.zip %}) — Simple, Advanced and Console samples
 
 ![]({% link sarafftwain/samples/images/cs1.jpg %})
 

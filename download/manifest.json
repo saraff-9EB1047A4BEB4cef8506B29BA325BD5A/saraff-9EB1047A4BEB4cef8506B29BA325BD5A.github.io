@@ -1,0 +1,94 @@
+﻿{
+    "generatedAt":  "2026-11-28T17:03:40.4701743+03:00",
+    "saraffTwain":  "1.0.34",
+    "saraffTwainAux":  "2.0.0",
+    "saraffIoC":  "2.0.0",
+    "saraffThreadingModel":  "2.0.0",
+    "examples":  [
+                     {
+                         "name":  "Saraff.Twain.Sample1.WinForms",
+                         "archive":  "Saraff.Twain.Sample1.WinForms.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Sample3.Console",
+                         "archive":  "Saraff.Twain.Sample3.Console.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Sample2.WinForms",
+                         "archive":  "Saraff.Twain.Sample2.WinForms.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Sample5.Wpf.Advanced",
+                         "archive":  "Saraff.Twain.Sample5.Wpf.Advanced.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Sample.Di.WinForms",
+                         "archive":  "Saraff.Twain.Sample.Di.WinForms.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Sample.Di.Wpf",
+                         "archive":  "Saraff.Twain.Sample.Di.Wpf.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.Aux.Host",
+                         "archive":  "Saraff.Twain.Aux.Host.zip",
+                         "kind":  "host"
+                     },
+                     {
+                         "name":  "Saraff.Twain.OutprocSample1.WinForms",
+                         "archive":  "Saraff.Twain.OutprocSample1.WinForms.zip",
+                         "kind":  "aux"
+                     },
+                     {
+                         "name":  "Saraff.Twain.OutprocSample1.Wpf",
+                         "archive":  "Saraff.Twain.OutprocSample1.Wpf.zip",
+                         "kind":  "aux"
+                     },
+                     {
+                         "name":  "Saraff.Twain.OutprocSample2.WinForms",
+                         "archive":  "Saraff.Twain.OutprocSample2.WinForms.zip",
+                         "kind":  "aux"
+                     },
+                     {
+                         "name":  "Saraff.Twain.OutprocSample2.Wpf",
+                         "archive":  "Saraff.Twain.OutprocSample2.Wpf.zip",
+                         "kind":  "aux"
+                     },
+                     {
+                         "name":  "Saraff.Twain.InprocSample1.WinForms",
+                         "archive":  "Saraff.Twain.InprocSample1.WinForms.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.InprocSample1.Wpf",
+                         "archive":  "Saraff.Twain.InprocSample1.Wpf.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.InprocSample2.WinForms",
+                         "archive":  "Saraff.Twain.InprocSample2.WinForms.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.InprocSample2.Wpf",
+                         "archive":  "Saraff.Twain.InprocSample2.Wpf.zip",
+                         "kind":  "client"
+                     },
+                     {
+                         "name":  "Saraff.Twain.HtmlSample1.Server",
+                         "archive":  "Saraff.Twain.HtmlSample1.Server.zip",
+                         "kind":  "aux"
+                     },
+                     {
+                         "name":  "Saraff.Twain.HtmlSample2.Server",
+                         "archive":  "Saraff.Twain.HtmlSample2.Server.zip",
+                         "kind":  "aux"
+                     }
+                 ]
+}

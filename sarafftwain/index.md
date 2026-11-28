@@ -129,18 +129,18 @@ public surface is Windows-oriented because it integrates with WinForms and WPF.
 
 ## Samples
 
-* [Saraff.Twain.NET C# samples]({% link sarafftwain/samples/cs.md %}) **(UPDATED. 04.06.2016)**[...](https://goo.gl/info/doYrzd)
+* [Saraff.Twain.NET C# samples]({% link sarafftwain/samples/cs.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.Sample1.WinForms.zip %})
 * [Saraff.Twain.NET Extensions samples (LINQ to TWAIN)]({% link sarafftwain/samples/cs-extensions.md %}) **(NEW. 29.06.2017)**[...](https://goo.gl/info/nrZ11W)
 * [Saraff.Twain.NET VB.NET samples]({% link sarafftwain/samples/vb.md %}) **(UPDATED. 05.06.2016)**[...](https://goo.gl/info/DkedJN)
-* [Saraff.Twain.NET WPF samples]({% link sarafftwain/samples/wpf.md %}) **(UPDATED. 22.10.2016)**[...](https://goo.gl/info/oNAs1N)
-* [Saraff.Twain.NET Multithreading samples]({% link sarafftwain/samples/threading.md %}) **(NEW. 04.12.2016)**[...](https://goo.gl/info/yprRFA)
-* [Saraff.Twain.NET Outproc samples]({% link sarafftwain/samples/outproc.md %}) **(UPDATED. 22.10.2016)**[...](https://goo.gl/info/Ywc7Zz)
+* [Saraff.Twain.NET WPF samples]({% link sarafftwain/samples/wpf.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.Sample5.Wpf.Advanced.zip %})
+* [Saraff.Twain.NET Multithreading samples]({% link sarafftwain/samples/threading.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.InprocSample1.WinForms.zip %})
+* [Saraff.Twain.NET Outproc samples]({% link sarafftwain/samples/outproc.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.Aux.Host.zip %})
 * [Saraff.Twain.NET Service samples]({% link sarafftwain/samples/service.md %}) **(UPDATED. 05.05.2017)**[...](https://goo.gl/info/6Z3Di7)
 * [Saraff.Twain.NET Web samples]({% link sarafftwain/samples/web.md %}) **(UPDATED. 05.06.2016)**[...](https://goo.gl/info/6PzYP4)
 * [Saraff.Twain.NET Silverlight samples]({% link sarafftwain/samples/silverlight.md %}) **(UPDATED. 05.05.2017)**[...](https://goo.gl/info/gDh77c)
 * [Saraff.Twain.NET UWP samples]({% link sarafftwain/samples/uwp.md %}) **(UPDATED. 05.05.2017)**[...](https://goo.gl/info/kvAabW)
-* [Saraff.Twain.NET HTML samples]({% link sarafftwain/samples/html.md %}) **(UPDATED. 05.05.2017)**[...](https://goo.gl/info/R9nHJu)
-* [Saraff.Twain.NET Dependency Injection samples]({% link sarafftwain/samples/di.md %}) **(NEW. 21.08.2017)**[...](https://goo.gl/info/mu2EPW)
+* [Saraff.Twain.NET HTML samples]({% link sarafftwain/samples/html.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.HtmlSample1.Server.zip %})
+* [Saraff.Twain.NET Dependency Injection samples]({% link sarafftwain/samples/di.md %}) **(UPDATED. 28.11.2026)**[...]({% link download/Saraff.Twain.Sample.Di.WinForms.zip %})
 
 ![]({% link sarafftwain/content/sample2.jpg%})
 

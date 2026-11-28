@@ -1,10 +1,11 @@
 [All products](../../) / [Saraff.Twain.NET](../#samples)
 # Saraff.Twain.NET Multithreading Samples
-Download [Saraff.Twain.MultithreadingSamples.zip](https://goo.gl/yprRFA) Saraff.Twain.NET Multithreading Samples
+Download:
 
-* Saraff.Twain.MultithreadingSample1 - Simple (.net 4.6.1)
-* Saraff.Twain.MultithreadingSample2 - Advanced (.net 4.6.1)
-* Saraff.Twain.MultithreadingSample3 - Console (.net 4.6.1)
+* [Saraff.Twain.InprocSample1.WinForms.zip]({% link download/Saraff.Twain.InprocSample1.WinForms.zip %}) - Simple (WinForms)
+* [Saraff.Twain.InprocSample1.Wpf.zip]({% link download/Saraff.Twain.InprocSample1.Wpf.zip %}) - Simple (WPF)
+* [Saraff.Twain.InprocSample2.WinForms.zip]({% link download/Saraff.Twain.InprocSample2.WinForms.zip %}) - Advanced (WinForms)
+* [Saraff.Twain.InprocSample2.Wpf.zip]({% link download/Saraff.Twain.InprocSample2.Wpf.zip %}) - Advanced (WPF)
 
 ![]({% link sarafftwain/samples/images/threading-components.jpg %})
 

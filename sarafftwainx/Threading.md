@@ -161,3 +161,4 @@ another thread while acquisition is running.
 * [Async Acquisition](./AsyncAcquisition.md)
 * [Images and Transfer](./TransferAndImages.md)
 * [Troubleshooting](./Troubleshooting.md)
+* [Samples](./Samples.md)

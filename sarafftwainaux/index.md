@@ -136,6 +136,18 @@ await client.AcquireAsync(new AcquireRequest
 The sample client configures `HostPath` as either a host executable or a directory containing
 `x64` and `x86` subdirectories. `TwainAuxClient` selects the matching architecture automatically.
 
+## Samples
+
+The out-of-process and HTML samples are published as archives:
+
+* [Saraff.Twain.Aux.Host.zip]({% link download/Saraff.Twain.Aux.Host.zip %}) — host executable for x86 and x64
+* [Saraff.Twain.OutprocSample1.WinForms.zip]({% link download/Saraff.Twain.OutprocSample1.WinForms.zip %}) — simple WinForms client
+* [Saraff.Twain.OutprocSample1.Wpf.zip]({% link download/Saraff.Twain.OutprocSample1.Wpf.zip %}) — simple WPF client
+* [Saraff.Twain.OutprocSample2.WinForms.zip]({% link download/Saraff.Twain.OutprocSample2.WinForms.zip %}) — advanced WinForms client
+* [Saraff.Twain.OutprocSample2.Wpf.zip]({% link download/Saraff.Twain.OutprocSample2.Wpf.zip %}) — advanced WPF client
+* [Saraff.Twain.HtmlSample1.Server.zip]({% link download/Saraff.Twain.HtmlSample1.Server.zip %}) — ASP.NET Core HTML sample
+* [Saraff.Twain.HtmlSample2.Server.zip]({% link download/Saraff.Twain.HtmlSample2.Server.zip %}) — advanced ASP.NET Core HTML sample
+
 ## Feature status
 
 | Area | Status |

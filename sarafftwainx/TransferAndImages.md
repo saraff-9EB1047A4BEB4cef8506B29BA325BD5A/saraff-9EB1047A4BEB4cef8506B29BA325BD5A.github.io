@@ -162,3 +162,4 @@ manually if the handler touches UI.
 * [Async Acquisition](./AsyncAcquisition.md)
 * [Threading and UI](./Threading.md)
 * [Troubleshooting](./Troubleshooting.md)
+* [Samples](./Samples.md)

@@ -120,6 +120,7 @@ dotnet add package Saraff.TwainX
 * [Getting Started](./GettingStarted.md) — sync and async first scan
 * [Async Acquisition](./AsyncAcquisition.md) — dedicated STA thread, `MaxImages`, cancellation
 * [Architecture](./Architecture.md) — components, session thread and event flow
+* [Samples](./Samples.md) - minimal, advanced and DI examples for 1.0.34
 
 ### Everyday use
 
@@ -159,7 +160,24 @@ the Windows `Saraff.Twain` product.
 
 ## Samples
 
-The original sample archives target older package names; the API shape is still useful:
+Current examples for `Saraff.TwainX 1.0.34` (source and published binaries):
+
+* [Minimal CLI]({% link download/Saraff.TwainX.Minimal.Cli.zip %})
+* [Minimal WinForms]({% link download/Saraff.TwainX.Minimal.WinForms.zip %})
+* [Minimal WPF]({% link download/Saraff.TwainX.Minimal.Wpf.zip %})
+* [Advanced CLI]({% link download/Saraff.TwainX.Advanced.Cli.zip %})
+* [Advanced WinForms]({% link download/Saraff.TwainX.Advanced.WinForms.zip %})
+* [Advanced WPF]({% link download/Saraff.TwainX.Advanced.Wpf.zip %})
+* [DI CLI]({% link download/Saraff.TwainX.Di.Cli.zip %})
+* [DI WinForms]({% link download/Saraff.TwainX.Di.WinForms.zip %})
+* [DI WPF]({% link download/Saraff.TwainX.Di.Wpf.zip %})
+
+See [Samples](./Samples.md) for the feature matrix, run commands and the
+`net48` platform note.
+
+### Legacy archives
+
+The 2018 archives target older package names; the API shape is still useful:
 
 * [Saraff.TwainX.NET Core Sample1]({% link download/Saraff.TwainX.NETCoreSample1.zip %})
 * [Saraff.TwainX.NET Core Sample2]({% link download/Saraff.TwainX.NETCoreSample2.zip %})
@@ -167,6 +185,8 @@ The original sample archives target older package names; the API shape is still 
 * [Saraff.TwainX.NET WinForms Sample1]({% link download/Saraff.TwainX.WinFormsSample1.zip %})
 * [Saraff.TwainX.NET WinForms Sample2]({% link download/Saraff.TwainX.WinFormsSample2.zip %})
 * [Saraff.TwainX.NET WPF Sample1]({% link download/Saraff.TwainX.WPFSample1.zip %})
+
+### Legacy screenshots
 
 ![]({% link sarafftwainx/content/coresample2.jpg%})
 
@@ -181,3 +201,4 @@ The original sample archives target older package names; the API shape is still 
 **Figure 3 - Saraff.TwainX WPF Sample1 on Windows 10**
 
 _If you notice an error, please let me know about it._
+

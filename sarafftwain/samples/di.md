@@ -1,6 +1,6 @@
 [All products](../../) / [Saraff.Twain.NET](../#samples)
 # Saraff.Twain.NET Dependency Injection Samples
-Download [Saraff.Twain.DependencyInjectionSamples.zip](https://goo.gl/mu2EPW) samples
+Download [Saraff.Twain.Sample.Di.WinForms.zip]({% link download/Saraff.Twain.Sample.Di.WinForms.zip %}) and [Saraff.Twain.Sample.Di.Wpf.zip]({% link download/Saraff.Twain.Sample.Di.Wpf.zip %}) samples
 
 ```c#
 // Define a IStreamProvider Service class

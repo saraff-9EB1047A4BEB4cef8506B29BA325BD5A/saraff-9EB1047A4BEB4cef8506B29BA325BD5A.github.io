@@ -1,6 +1,6 @@
 [All products](../../) / [Saraff.Twain.NET](../#samples)
 # Saraff.Twain.NET HTML Samples
-Download [Saraff.Twain.HtmlSamples.zip](https://goo.gl/R9nHJu) Saraff.Twain.NET HTML Samples (JQuery, Ajax, WCF, ASP.NET)
+Download [Saraff.Twain.HtmlSample1.Server.zip]({% link download/Saraff.Twain.HtmlSample1.Server.zip %}) and [Saraff.Twain.HtmlSample2.Server.zip]({% link download/Saraff.Twain.HtmlSample2.Server.zip %}) Saraff.Twain.NET HTML Samples (ASP.NET Core)
 
 ![]({% link sarafftwain/samples/images/html-components.jpg %})
 

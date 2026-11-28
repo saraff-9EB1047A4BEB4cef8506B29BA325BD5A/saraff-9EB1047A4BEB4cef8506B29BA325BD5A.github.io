@@ -231,3 +231,4 @@ keeps ownership of streams and session cleanup in one place.
 * [Threading and UI](./Threading.md)
 * [Images and Transfer](./TransferAndImages.md)
 * [Troubleshooting](./Troubleshooting.md)
+* [Samples](./Samples.md)
