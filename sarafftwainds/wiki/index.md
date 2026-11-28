@@ -56,7 +56,7 @@ Saraff.Twain.DS implements [TWAIN 2.3 Specification](http://twain.org/specificat
 		* [OnEndXfer](./w4710.md)
 		* [OnResetXfer](./w4720.md)
 * Installation of the Saraff.Twain.DS
-	* [Tree of directories](./w5100.md)
+	* [Tree of directories](./w5100.md) - supported builds (net48 / net8) and dependencies
 	* [How create a Windows Installer package (msi)](./w5200.md)
 
 _If you notice an error, please let me know about it._
