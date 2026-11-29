@@ -1,6 +1,9 @@
 ﻿[All products](../)
 # Saraff.Twain.DS.BitmapSource
 Using a Saraff.Twain.DS.BitmapSource simplifies the creation of a Data Source, if it returns a bitmap. A Saraff.Twain.DS.BitmapSource overrides a OnImageNativeXfer, OnImageMemXfer and OnImageFileXfer methods.
+
+Starting with version 2.1.0 the Data Source supports palette transfer (`DG_IMAGE / DAT_PALETTE8`) for 1, 4 and 8 bits per pixel.
+
 Below is a simple example of a data source that returns a black square 100x100 96dpi RGB24.
 ## Step 1. Define a class of a Data Source
 ```c#
@@ -87,6 +90,32 @@ protected override Bitmap Acquire() {
     Language = TwLanguage.RUSSIAN,
     MaxConnectionCount = 64)]
 ```
+
+## Palette transfer
+
+`BitmapDataSource` supports `24bppRgb`, `48bppRgb`, identity-grayscale `8bppIndexed` and palette `1bppIndexed`, `4bppIndexed`, `8bppIndexed` images.
+
+To let an application request `TWPT_PALETTE`, declare it in `[PixelType]` and expose the palette bit depths through `ICAP_BITDEPTH`. `PixelTypeAttribute` is not inherited, so the attribute must be applied to the concrete Data Source:
+
+```c#
+[PixelType(TwPixelType.RGB,TwPixelType.Palette,DefaultValue = TwPixelType.RGB)]
+public sealed class SampleDataSource:BitmapDataSource {
+    public SampleDataSource() {
+        this[TwCap.BitDepth].Value=new ushort[] { 1,4,8,24 };
+        this[TwCap.BitDepth].Value=(DefaultValue<ushort>)8;
+    }
+}
+```
+
+The acquired bitmap may be any supported format. For a palette request the source:
+
+* preserves the source bit depth when it is 1, 4 or 8 and `ICAP_BITDEPTH` is not set to a palette depth;
+* otherwise converts the image to the requested 1, 4 or 8 bit indexed format;
+* reports the image palette through `DG_IMAGE / DAT_PALETTE8` for `MSG_GET` and `MSG_GETDEFAULT`;
+* transfers memory data as packed indices with `BytesPerRow = ceil(width * bits / 8)` and `TW_PALETTE8.NumColors = 2`, `16` or `256`;
+* returns `TWRC_FAILURE` / `TWCC_BADPROTOCOL` for `DAT_PALETTE8` `MSG_SET` and `MSG_RESET`.
+
+For 1-bit palette transfers `ICAP_BITORDER` defaults to `TWBO_MSBFIRST`. To allow `TWBO_LSBFIRST`, add `[LsbFirstSupported]` to the concrete Data Source; the source reverses the bits of each row during memory transfer. Native BMP transfers and palette-capable file formats (BMP, PNG and TIFF) embed the palette in the image format itself; JPEG is encoded as RGB. `ICAP_BITORDER` affects only 1-bit memory transfers.
 
 ## Samples
 * [Saraff Screen DS](../sarafftwainds/download/Saraff.Twain.DS.Screen_1.0.2.690.zip) **(UPDATED. 22.12.2019)** ([TWAIN Certified Driver](https://resource.twain.org/twain-certified-drivers/entry/1650/))
