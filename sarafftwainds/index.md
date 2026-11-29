@@ -11,10 +11,15 @@ Saraff.Twain.DS is the skillful class library which allows you to design drivers
 * Localization: English (neutral) and Russian (`ru` satellite resources)
 * Dependency: [Saraff.IoC](https://www.nuget.org/packages/Saraff.IoC/) 2.0.0
 
-## Current release: 1.1.0
-* [NuGet package](https://www.nuget.org/packages/Saraff.Twain.DS/1.1.0)
-* [GitHub Release](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS/releases/tag/v1.1.0)
+## Current release: 1.2.0
+* [NuGet package](https://www.nuget.org/packages/Saraff.Twain.DS/1.2.0)
+* [GitHub Release](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS/releases/tag/v1.2.0)
 * The package contains both `net48` and `net8.0-windows7.0` assemblies; NuGet selects the appropriate target framework.
+
+### What's new in 1.2.0
+* Correct handling of `ICAP_XFERCOUNT = -1` (an indeterminate number of pending transfers): the Source stays in State 6, `DAT_PENDINGXFERS` reports `0xFFFF`, and `MSG_ENDXFER` does not decrement the count.
+* New `XferEnvironment.PendingXfersIndeterminate` property and `DataSource.EndOfXfers()` method.
+* `ICAP_XFERCOUNT` now defaults to `1`; `0` and values below `-1` are rejected with `TWCC_BADVALUE`.
 
 ## Supported frameworks:
 * **.NET Framework 4.8** (`net48`)
@@ -41,7 +46,7 @@ Saraff.Twain.DS is the skillful class library which allows you to design drivers
 * [Saraff Screen DS](./download/Saraff.Twain.DS.Screen_1.0.2.690.zip) **(UPDATED. 22.12.2019)** ([TWAIN Certified Driver](https://resource.twain.org/twain-certified-drivers/entry/1650/))
 * [Saraff DirectX DS](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX) **(UPDATED. 07.03.2020)** ([TWAIN Certified Driver](https://resource.twain.org/twain-certified-drivers/entry/1649/))
 
-> The samples were built against earlier versions of the library; update the `Saraff.Twain.DS` package reference to 1.1.0.
+> The samples were built against earlier versions of the library; update the `Saraff.Twain.DS` package reference to 1.2.0.
 
 ![](./content/Home_Saraff.Twain.DS.Screen.jpg)
 
