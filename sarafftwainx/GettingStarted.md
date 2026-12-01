@@ -134,6 +134,20 @@ if ((twain.Capabilities.FeederEnabled.IsSupported() & TwQC.Set) != 0) {
 }
 ```
 
+With the synchronous API you already have the `TwainX` instance. With the asynchronous API, pass a
+callback to `AcquireAsync`; it runs on the session thread after the source is opened and before it is
+enabled:
+
+```csharp
+using (var result = await session.AcquireAsync(twain => {
+    twain.Capabilities.XResolution.Set(300f);
+    twain.Capabilities.YResolution.Set(300f);
+    twain.Capabilities.PixelType.Set(TwPixelType.RGB);
+})) {
+    // result.Streams
+}
+```
+
 ## 7. Stream ownership
 
 `EndXferEventArgs.Stream` is owned by the event args and is rewound to the beginning. If you keep it

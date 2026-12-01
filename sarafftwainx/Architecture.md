@@ -102,6 +102,9 @@ sequenceDiagram
     TH->>TX: new + configure
     TH->>DSM: OpenDSM
     TH->>DS: OpenDS
+    opt configure callback
+        TH->>TX: configure(capabilities / image layout)
+    end
     TH->>DS: EnableDS
     loop transfer
         DS-->>TX: XferReady
@@ -113,8 +116,10 @@ sequenceDiagram
     AS-->>App: Task<result>
 ```
 
-The async path does not expose `TwainX` to the caller. This keeps all TWAIN calls on the session
-thread and avoids cross-thread `Dispose` issues.
+The async path does not expose `TwainX` to the caller except through the optional `AcquireAsync`
+configure callback. The callback runs on the session thread between `OpenDataSource` and
+`EnableDataSource`, so capabilities and image layout can be applied safely. This keeps all TWAIN
+calls on the session thread and avoids cross-thread `Dispose` issues.
 
 ## Event flow
 

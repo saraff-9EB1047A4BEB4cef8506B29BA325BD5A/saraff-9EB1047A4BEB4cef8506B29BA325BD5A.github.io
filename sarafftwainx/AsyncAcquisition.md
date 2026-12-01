@@ -28,6 +28,9 @@ sequenceDiagram
     TH->>X: create component
     TH->>DSM: OpenDSM
     TH->>DS: OpenDS
+    opt configure callback
+        TH->>X: configure(X)
+    end
     TH->>DS: EnableDS(ShowUI, Parent)
     loop pages
         DS-->>X: XferReady
@@ -52,6 +55,10 @@ public sealed class TwainXAcquisitionSession : IDisposable
     public TwainXAcquisitionSession(TwainXAcquireOptions options);
 
     public Task<TwainXAcquisitionResult> AcquireAsync(
+        CancellationToken cancellationToken = default);
+
+    public Task<TwainXAcquisitionResult> AcquireAsync(
+        Action<TwainX> configure,
         CancellationToken cancellationToken = default);
 }
 ```
@@ -109,6 +116,31 @@ public async Task ScanAsync(IntPtr parentHandle, CancellationToken cancellationT
 
 `Streams` contains result-owned `MemoryStream` copies. They are safe to use after the TWAIN session
 has been closed.
+
+## Configure capabilities before enabling
+
+The internal `TwainX` instance is not exposed for async acquisition. To configure the source, use the
+`AcquireAsync` overload with a callback. The callback runs on the session thread after the DSM and
+the source are opened and **before** the source is enabled, which is the correct point for changing
+capabilities and image layout:
+
+```csharp
+using (var result = await session.AcquireAsync(twain => {
+    twain.Capabilities.XResolution.Set(300f);
+    twain.Capabilities.YResolution.Set(300f);
+    twain.Capabilities.PixelType.Set(TwPixelType.RGB);
+
+    if ((twain.Capabilities.FeederEnabled.IsSupported() & TwQC.Set) != 0) {
+        twain.Capabilities.FeederEnabled.Set(true);
+    }
+})) {
+    // result.Streams
+}
+```
+
+The callback receives the opened `TwainX` instance. Do not call `Acquire()` or `OpenDataSource()`
+again from inside the callback. An exception thrown by the callback cancels the acquisition, closes
+the session and is returned through the task.
 
 ## Multiple pages
 

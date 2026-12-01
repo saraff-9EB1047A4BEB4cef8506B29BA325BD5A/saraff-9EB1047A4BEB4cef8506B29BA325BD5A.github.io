@@ -105,6 +105,8 @@ using (var session = new TwainXAcquisitionSession(new TwainXAcquireOptions {
 ```
 
 The result owns its streams; they are copies and remain valid after the TWAIN session is closed.
+Use the `AcquireAsync(twain => { ... })` overload to set capabilities or image layout before the
+source is enabled.
 See [Async Acquisition](./AsyncAcquisition.md) for completion rules, cancellation and platform details.
 
 Install:
@@ -145,6 +147,7 @@ dotnet add package Saraff.TwainX
 * ADF and duplex control through TWAIN capabilities
 * Extended image information
 * Synchronous `Acquire()` and asynchronous `AcquireAsync()`
+* Optional `AcquireAsync` configure callback for capabilities and image layout
 * Dedicated STA thread with a Win32 message pump on Windows for async acquisition
 
 ## Supported platforms

@@ -54,6 +54,10 @@ using (var result = await session.AcquireAsync(token)) {
 
 The session thread is created, used and disposed by `TwainXAcquisitionSession`.
 
+The `AcquireAsync(Action<TwainX>, CancellationToken)` overload invokes the callback on the session
+thread, after `OpenDSM`/`OpenDataSource` and before `EnableDS`. Use it to set capabilities or image
+layout; do not touch UI from it.
+
 ## Windows: STA and message pump
 
 On Windows the async session thread is:

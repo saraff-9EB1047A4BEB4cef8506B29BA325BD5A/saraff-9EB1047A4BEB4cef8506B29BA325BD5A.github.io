@@ -56,7 +56,12 @@ Namespace: `Saraff.TwainX`
 | `TwainXAcquisitionSession()` | Create a session with default options |
 | `TwainXAcquisitionSession(TwainXAcquireOptions)` | Create a configured session |
 | `AcquireAsync(CancellationToken)` | Run one acquisition |
+| `AcquireAsync(Action<TwainX>, CancellationToken)` | Run one acquisition and invoke the callback after the source is opened and before it is enabled |
 | `Dispose()` | Stop the session thread |
+
+`AcquireAsync(Action<TwainX>, CancellationToken)` is the supported way to configure capabilities
+and image layout before the source is enabled; the internal `TwainX` instance is not exposed
+otherwise.
 
 ### `TwainXAcquireOptions`
 
