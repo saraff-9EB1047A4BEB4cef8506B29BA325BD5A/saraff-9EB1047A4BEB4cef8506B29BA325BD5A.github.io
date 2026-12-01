@@ -10,7 +10,7 @@ Saraff.Twain.NET is the Windows TWAIN component (`net462`, `net8.0-windows`) for
 # [Saraff.TwainX]({% link sarafftwainx/index.md %}) (.NET Standard 2.0)
 Saraff.TwainX is the stream-based TWAIN 2.x component for `netstandard2.0`. It has no WinForms/WPF dependency and provides synchronous `Acquire()` and asynchronous `AcquireAsync()` acquisition.
 - ## [Saraff.Twain.Extensions / Saraff.TwainX.Extensions]({% link sarafftwainext/index.md %})
-Saraff.Twain.NET Extensions (LINQ to TWAIN).
+Typed LINQ-style extensions for `Saraff.Twain.NET` (`net462`, `net8.0-windows`) and `Saraff.TwainX` (`netstandard2.0`): `XDsm`/`XDs` wrappers, `XCapability<T>` with current/default values, fluent capability chains and native/memory/file transfer helpers.
 - ## [Saraff.Twain.Aux](./sarafftwainaux/)
 Out-of-process host for Saraff.Twain.NET over JSON-RPC 2.0: TWAIN/DSM isolation, STA threading, native/memory/TIFF/file transfers and service impersonation.
 
