@@ -24,8 +24,8 @@ values as `XCapabilityValue<T>` objects that can be inspected and selected.
 > only makes the session and capability API more convenient.
 >
 > This documentation covers `Saraff.Twain.Extensions` for the `Twain32` product. The separate
-> `Saraff.TwainX.Extensions` package mirrors the same ideas for `Saraff.TwainX`; its types and
-> package are not interchangeable with the ones on this page.
+> [`Saraff.TwainX.Extensions`](../sarafftwainxext/index.md) package mirrors the same ideas for
+> `Saraff.TwainX`; its types and package are not interchangeable with the ones on this page.
 
 ## What it adds
 

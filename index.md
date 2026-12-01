@@ -9,8 +9,10 @@ title: SARAFF SOFTWARE
 Saraff.Twain.NET is the Windows TWAIN component (`net462`, `net8.0-windows`) for WinForms and WPF applications. It supports TWAIN 1.x and 2.x sources, `Twain32`, image transfer and strong capability control.
 # [Saraff.TwainX]({% link sarafftwainx/index.md %}) (.NET Standard 2.0)
 Saraff.TwainX is the stream-based TWAIN 2.x component for `netstandard2.0`. It has no WinForms/WPF dependency and provides synchronous `Acquire()` and asynchronous `AcquireAsync()` acquisition.
-- ## [Saraff.Twain.Extensions / Saraff.TwainX.Extensions]({% link sarafftwainext/index.md %})
-Typed LINQ-style extensions for `Saraff.Twain.NET` (`net462`, `net8.0-windows`) and `Saraff.TwainX` (`netstandard2.0`): `XDsm`/`XDs` wrappers, `XCapability<T>` with current/default values, fluent capability chains and native/memory/file transfer helpers.
+- ## [Saraff.Twain.Extensions]({% link sarafftwainext/index.md %})
+Typed LINQ-style extensions for `Saraff.Twain.NET` (`net462`, `net8.0-windows`): `XDsm`/`XDs` wrappers, `XCapability<T>` with current/default values, fluent capability chains and native/memory/file transfer helpers.
+- ## [Saraff.TwainX.Extensions]({% link sarafftwainxext/index.md %})
+Typed LINQ-style extensions for `Saraff.TwainX` (`netstandard2.0`): `XDsm`/`XDs` wrappers, typed capabilities, synchronous native/memory/file transfers and asynchronous `AcquireAsync` acquisition with progress and cancellation.
 - ## [Saraff.Twain.Aux](./sarafftwainaux/)
 Out-of-process host for Saraff.Twain.NET over JSON-RPC 2.0: TWAIN/DSM isolation, STA threading, native/memory/TIFF/file transfers and service impersonation.
 
