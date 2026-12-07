@@ -26,7 +26,7 @@ Supported Operations and Containers
 ## FrameWidth (0x9002)
 Return list of frame widths for current video capture device
 
-Type: **TW_FIX32**
+Type: **TW_INT32**
 Supported Operations and Containers
 * **MSG_GET**           TW_ENUMERATION
 * **MSG_GETCURRENT**    TW_ONEVALUE
@@ -36,7 +36,7 @@ Supported Operations and Containers
 ## FrameHeight (0x9003)
 Return list of frame heights for current video capture device and current frame width
 
-Type: **TW_FIX32**
+Type: **TW_INT32**
 Supported Operations and Containers
 * **MSG_GET**           TW_ENUMERATION
 * **MSG_GETCURRENT**    TW_ONEVALUE
@@ -46,7 +46,7 @@ Supported Operations and Containers
 ## FrameBpp (0x9004)
 Return list of frame bpp (bits per pixel) for current video capture device, current frame width and current frame height
 
-Type: **TW_FIX32**
+Type: **TW_INT32**
 Supported Operations and Containers
 * **MSG_GET**           TW_ENUMERATION
 * **MSG_GETCURRENT**    TW_ONEVALUE
@@ -54,7 +54,7 @@ Supported Operations and Containers
 * **MSG_SET**           TW_ONEVALUE
 
 ## IsRunning (0x9005)
-Return true if current video capture device is running; otherwise false 
+Return true if current video capture device is running; otherwise false
 
 Type: **TW_BOOL**
 Supported Operations and Containers
@@ -63,9 +63,63 @@ Supported Operations and Containers
 * **MSG_GETDEFAULT**    TW_ONEVALUE
 * **MSG_SET**           TW_ONEVALUE
 
-## [Saraff.Twain.CapSample](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX/tree/master/Saraff.Twain.CapSample)
+## Download
+
+[Saraff.Twain.CapSample.zip](./Saraff.Twain.CapSample.zip) — sources and binaries for
+`net48`/`net8` and `x86`/`x64`.
+
+The package contains:
+
+* `src/` — SDK-style project sources
+* `bin/net48/x86`, `bin/net48/x64` — net48 binaries
+* `bin/net8/x86`, `bin/net8/x64` — net8 binaries
+* `PACKAGE.txt` — package layout and run matrix
+* `README.md` — package overview, run matrix and build commands
+
+Sources are also available in the [GitHub repository](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX/tree/master/Saraff.Twain.CapSample).
+
+## Saraff.Twain.CapSample
+
 ![](./content/wnd2.jpg)
 
 **Figure 1 - Saraff.Twain.CapSample application**
 
-For making snapshot you must click to the Acquire button (on toolstrip panel) and then press shutter button (on camera)
+The sample is a WinForms TWAIN client for the custom capabilities above. It enables the
+device and frame-size controls only when `CAP_CUSTOMINTERFACEGUID (0x103C)` matches the
+Saraff DirectX DS GUID `e44c2dc8-363d-4dcb-8ef1-0ffd72b54673`; for other TWAIN data
+sources only `Acquire` is available. The sample builds for `net48` and
+`net8.0-windows` with explicit `x86` and `x64` platforms:
+
+| Client | Process | DSM | DS variant |
+|---|---|---|---|
+| `net48` x86 | x86 | `twain_32` | net48 x86 |
+| `net48` x64 | x64 | `twain_64` | net48 x64 |
+| `net8` x86 | x86 | `twain_32` | net8 x86 |
+| `net8` x64 | x64 | `twain_64` | net8 x64 |
+
+A `net48` client is not used to verify a `net8` DS and a `net8` client is not used to
+verify a `net48` DS. The window title shows the target framework and process bitness.
+
+For making a snapshot, click `Acquire` and then press the shutter button on the camera.
+While the sample waits for the shutter, the `Acquire` button turns into `Cancel`, the DS,
+device and frame-size controls are locked, and a 30-second watchdog cancels an acquisition
+that produces no image.
+
+The status bar shows the selected DS, video device, current frame size, `IsRunning` state
+and the last diagnostic message. If the current device reports no frame sizes, the sample
+probes the other devices and selects the first one with a usable capability matrix.
+
+The still-image pin is used by default when the device supports it. Set
+`UseSnapshot=false` in the DS `settings.xml` to capture snapshots from the video stream
+when a camera's still-pin trigger stalls. Diagnostics are written to
+`%TEMP%\Saraff.Twain.CapSample.log`.
+
+Snapshots can be saved as JPEG, PNG, BMP or TIFF. The sample saves to the exact path
+confirmed by the dialog and rejects unsupported extensions.
+
+Build the source package with:
+
+```powershell
+msbuild .\src\Saraff.Twain.CapSample.csproj /t:Build /p:Configuration=Release /p:Platform=x86
+msbuild .\src\Saraff.Twain.CapSample.csproj /t:Build /p:Configuration=Release /p:Platform=x64
+```
