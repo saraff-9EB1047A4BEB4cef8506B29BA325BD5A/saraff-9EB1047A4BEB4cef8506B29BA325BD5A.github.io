@@ -4,6 +4,11 @@ Using a Saraff.Twain.DS.BitmapSource simplifies the creation of a Data Source, i
 
 Starting with version 2.1.0 the Data Source supports palette transfer (`DG_IMAGE / DAT_PALETTE8`) for 1, 4 and 8 bits per pixel.
 
+## Current release: 2.1.7
+* [NuGet package](https://www.nuget.org/packages/Saraff.Twain.DS.BitmapSource/2.1.7)
+* [GitHub Release](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.BitmapSource/releases/tag/v2.1.7)
+* Depends on [`Saraff.Twain.DS`](https://www.nuget.org/packages/Saraff.Twain.DS/1.3.4) 1.3.4.
+
 Below is a simple example of a data source that returns a black square 100x100 96dpi RGB24.
 ## Step 1. Define a class of a Data Source
 ```c#
@@ -85,7 +90,7 @@ protected override Bitmap Acquire() {
 ## Step 5. Use a DataSourceAttribute
 ```c#
 [assembly: DataSource(
-    typeof(Saraff.Twain.DS.Screen.SampleDataSource),
+    typeof(SampleDataSource),
     Country = TwCountry.BELARUS,
     Language = TwLanguage.RUSSIAN,
     MaxConnectionCount = 64)]
@@ -118,6 +123,8 @@ The acquired bitmap may be any supported format. For a palette request the sourc
 For 1-bit palette transfers `ICAP_BITORDER` defaults to `TWBO_MSBFIRST`. To allow `TWBO_LSBFIRST`, add `[LsbFirstSupported]` to the concrete Data Source; the source reverses the bits of each row during memory transfer. Native BMP transfers and palette-capable file formats (BMP, PNG and TIFF) embed the palette in the image format itself; JPEG is encoded as RGB. `ICAP_BITORDER` affects only 1-bit memory transfers.
 
 ## Samples
-* [Saraff Screen DS](../sarafftwainds/download/Saraff.Twain.DS.Screen_1.0.2.690.zip) **(UPDATED. 22.12.2019)** ([TWAIN Certified Driver](https://resource.twain.org/twain-certified-drivers/entry/1650/))
-* [Saraff DirectX DS](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX) **(UPDATED. 23.12.2019)** ([TWAIN Certified Driver](https://resource.twain.org/twain-certified-drivers/entry/1649/))
+* [Saraff DirectX DS](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX) — TWAIN Data Source that captures video from a USB web camera and takes snapshots ([releases](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.DirectX/releases)). TWAIN Certified Driver ([entry 1649](https://resource.twain.org/twain-certified-drivers/entry/1649/)).
+* [Saraff Screen DS](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.Screen) — TWAIN Data Source that exposes the screen as a scanner ([releases](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.Twain.DS.Screen/releases)). TWAIN Certified Driver ([entry 1650](https://resource.twain.org/twain-certified-drivers/entry/1650/)).
+
+> The samples are maintained in their own repositories and track their own `Saraff.Twain.DS` versions; see the releases for details.
 
