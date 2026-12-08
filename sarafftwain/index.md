@@ -95,6 +95,7 @@ dotnet add package Saraff.Twain
 
 * [Capabilities](./Scanning.md#capabilities) — resolution, pixel type, ADF and other settings
 * [Image transfer](./Scanning.md#image-transfer) — native, memory and file modes
+* [File System](./FileSystem.md) — `DAT_FILESYSTEM` browsing and camera selection
 * [Image Pipeline](./ImagePipeline.md) — `IStreamProvider`, `IImageHandler`, `IImageFactory<T>`
 * [Threading and UI](./Architecture.md#threading-and-ui) — parent window, message loop and `Dispose`
 * [API Reference](./ApiReference.md) — public types at a glance
@@ -113,6 +114,7 @@ dotnet add package Saraff.Twain
 * x86 and x64 support; TWAIN 1.x fallback through `twain_32.dll`
 * Native, Buffered Memory, Disk File and Memory File transfer modes
 * Source enumeration and selection
+* File system access (`DG_CONTROL / DAT_FILESYSTEM`) for camera and file enumeration
 * Automatic Document Feeder control
 * Strongly typed and general capability access
 * Extended image information (barcode, patch code and other scanner data)

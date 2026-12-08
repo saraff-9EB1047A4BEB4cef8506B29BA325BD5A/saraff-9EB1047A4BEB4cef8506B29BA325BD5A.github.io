@@ -142,6 +142,9 @@ The callback receives the opened `TwainX` instance. Do not call `Acquire()` or `
 again from inside the callback. An exception thrown by the callback cancels the acquisition, closes
 the session and is returned through the task.
 
+The callback is also the place to select a camera through `twain.FileSystem` for sources that expose
+`DAT_FILESYSTEM`; see [File System](./FileSystem.md).
+
 ## Multiple pages
 
 ```csharp
@@ -190,8 +193,9 @@ var options = new TwainXAcquireOptions {
 };
 ```
 
-In the current implementation progress is reported on the session thread. Marshal to the UI thread
-yourself if the callback updates UI.
+`Report` is called on the session thread. A `Progress<T>` created on the UI thread captures its
+`SynchronizationContext` and posts the callback back to it; other `IProgress<T>` implementations
+must marshal to the UI thread themselves.
 
 ## Cancellation
 
@@ -262,5 +266,6 @@ keeps ownership of streams and session cleanup in one place.
 
 * [Threading and UI](./Threading.md)
 * [Images and Transfer](./TransferAndImages.md)
+* [File System](./FileSystem.md)
 * [Troubleshooting](./Troubleshooting.md)
 * [Samples](./Samples.md)

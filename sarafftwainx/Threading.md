@@ -104,12 +104,24 @@ twain.Parent = new WindowInteropHelper(window).Handle; // WPF
 
 For `AcquireAsync`, pass the handle through `TwainXAcquireOptions.Parent`.
 
+## File system calls
+
+`TwainX.FileSystem` does not create a thread or a separate TWAIN session. Every file-system operation
+uses the same thread-bound session as `TwainX`:
+
+* use it on the thread that owns the `TwainX` instance;
+* call it after `OpenDataSource()` and before `CloseDataSource()` / `CloseDSM()`;
+* for async acquisition, use the `AcquireAsync(Action<TwainX>)` callback, which runs on the session
+  thread after the source is opened.
+
+See [File System](./FileSystem.md).
+
 ## Event threads
 
 * `TwainX.Acquire()` raises events on the TWAIN thread.
 * `TwainXAcquisitionSession` returns a task and does not expose the raw events.
-* `TwainXAcquireOptions.Progress` is currently invoked on the session thread; marshal UI updates
-  yourself.
+* `TwainXAcquireOptions.Progress.Report` is invoked on the session thread. `Progress<T>` created on
+  the UI thread posts back to that context; other implementations must marshal UI updates themselves.
 
 ```csharp
 var options = new TwainXAcquireOptions {

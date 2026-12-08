@@ -13,7 +13,7 @@ dotnet add package Saraff.TwainX
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Saraff.TwainX" Version="1.0.33.756" />
+  <PackageReference Include="Saraff.TwainX" Version="1.1.0" />
 </ItemGroup>
 ```
 
@@ -115,6 +115,33 @@ using (var twain = new TwainX()) {
 `SelectSource()` shows the standard TWAIN source selection dialog. `SourcesCount`,
 `GetSourceProductName(index)` and `GetSourceIdentity(index)` enumerate known sources.
 
+### File system and cameras
+
+Some TWAIN 2.x sources, typically cameras, expose `DG_CONTROL / DAT_FILESYSTEM`. Use
+`TwainX.FileSystem` while the source is open to browse storage and select a camera:
+
+```csharp
+using (var twain = new TwainX()) {
+    twain.OpenDSM();
+    twain.SelectSource();
+    twain.OpenDataSource();
+    try {
+        if (twain.FileSystem.IsSupported) {
+            twain.FileSystem.ChangeDirectory("/");
+            foreach (var camera in twain.FileSystem.GetCameras()) {
+                Console.WriteLine($"{camera.Path} ({camera.FileType})");
+            }
+        }
+    } finally {
+        twain.CloseDataSource();
+        twain.CloseDSM();
+    }
+}
+```
+
+`FileSystem.IsSupported` is `false` for sources that do not support `DAT_FILESYSTEM`. See
+[File System](./FileSystem.md) for enumeration, entry data and asynchronous camera selection.
+
 ## 6. Configure capabilities
 
 ```csharp
@@ -184,4 +211,5 @@ flowchart LR
 * [Async Acquisition](./AsyncAcquisition.md)
 * [Threading and UI](./Threading.md)
 * [Images and Transfer](./TransferAndImages.md)
+* [File System](./FileSystem.md)
 * [Samples](./Samples.md)

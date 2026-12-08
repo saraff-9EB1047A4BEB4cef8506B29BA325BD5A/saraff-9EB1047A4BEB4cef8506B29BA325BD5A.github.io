@@ -14,6 +14,7 @@ converts transferred data to .NET `Stream` objects.
 flowchart TB
     subgraph Public["Public API"]
         TX["TwainX"]
+        FS["TwainFileSystem"]
         AS["TwainXAcquisitionSession"]
         OPT["TwainXAcquireOptions"]
         RES["TwainXAcquisitionResult"]
@@ -40,6 +41,7 @@ flowchart TB
     TX --> ST
     TX --> DEF
     TX --> DSM
+    TX --> FS
     AS --> THR
     AS --> RUN
     RUN --> ADP
@@ -56,6 +58,8 @@ flowchart TB
 | Type | Role |
 |---|---|
 | `TwainX` | Synchronous component and TWAIN session |
+| `TwainFileSystem` | `DG_CONTROL / DAT_FILESYSTEM` operations for the open source |
+| `TwainFileSystemEntry` / `TwainFileType` | File-system entry data and entry type |
 | `TwainXAcquisitionSession` | Async facade; owns a dedicated session thread |
 | `TwainXAcquireOptions` | Source UI, parent, page limit and progress |
 | `TwainXAcquisitionResult` | Result-owned stream copies and image metadata |
@@ -157,6 +161,8 @@ Events:
 * Events are invoked through a safe dispatcher that isolates handler exceptions.
 * Native transfer can be customised through `IStreamProvider` and `IImageHandler`; custom image
   types are created through `IImageFactory<T>` — see [Image Pipeline](./ImagePipeline.md).
+* `FileSystem` (`DG_CONTROL / DAT_FILESYSTEM`) requires an open source; the browse context is reset
+  when the source or DSM is closed — see [File System](./FileSystem.md).
 
 ## Product boundary
 
@@ -182,4 +188,5 @@ and packages are independent.
 * [Async Acquisition](./AsyncAcquisition.md)
 * [Threading and UI](./Threading.md)
 * [Images and Transfer](./TransferAndImages.md)
+* [File System](./FileSystem.md)
 * [Samples](./Samples.md)

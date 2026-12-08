@@ -21,6 +21,24 @@ Namespace: `Saraff.Twain`
 | `SetDefaultSource(int)` / `GetDefaultSource()` | Default source management |
 | `ImageCount` / `GetImage(int)` | Acquired images |
 
+### File system
+
+`FileSystem` exposes `DG_CONTROL / DAT_FILESYSTEM` while the data source is open.
+
+| Member | Description |
+|---|---|
+| `FileSystem` | Access to `DG_CONTROL / DAT_FILESYSTEM` |
+| `FileSystem.IsSupported` | `true` when the open source supports `DAT_FILESYSTEM` |
+| `ChangeDirectory(string)` | Change the current directory; returns its canonical name |
+| `GetInfo(string path = null)` | Entry information; `null` queries the active browse context |
+| `GetFirstFile()` / `GetNextFile()` | Manual enumeration; `null` when empty or exhausted |
+| `CloseContext()` | Close the browse context |
+| `GetEntries()` / `GetCameras()` | Enumerate the current directory and close the context |
+| `TwainFileSystemEntry` | Path, type, size, free space, counters and timestamps |
+| `TwainFileType` | `Camera`, `CameraTop`, `CameraBottom`, `CameraPreview`, `Domain`, `Host`, `Directory`, `Image`, `Unknown` |
+
+See [File System](./FileSystem.md).
+
 ### Source settings
 
 | Member | Description |

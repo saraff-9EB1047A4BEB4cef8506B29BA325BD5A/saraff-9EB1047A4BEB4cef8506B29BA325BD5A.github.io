@@ -17,7 +17,7 @@ Or add the package reference manually:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Saraff.Twain" Version="1.0.33.756" />
+  <PackageReference Include="Saraff.Twain" Version="1.1.0" />
 </ItemGroup>
 ```
 

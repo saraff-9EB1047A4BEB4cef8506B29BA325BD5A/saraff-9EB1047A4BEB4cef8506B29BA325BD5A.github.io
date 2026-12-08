@@ -5,7 +5,8 @@ title: Saraff.TwainX Samples
 
 # Saraff.TwainX Samples
 
-Working examples for **`Saraff.TwainX 1.0.34`** and **`Saraff.IoC 2.0.0`**.
+Working examples for **`Saraff.TwainX 1.0.34`** and **`Saraff.IoC 2.0.0`**. The public API used by
+the examples is unchanged in `Saraff.TwainX 1.1.0`.
 
 Each archive contains:
 
@@ -74,6 +75,9 @@ Uses `Saraff.IoC 2.0.0`:
 ```
 
 See `src/README.md` inside each archive for all options and limitations.
+
+> The `1.0.34` archives predate `TwainX.FileSystem`. For `DG_CONTROL / DAT_FILESYSTEM` and camera
+> selection added in `1.1.0`, see [File System](./FileSystem.md).
 
 ## Legacy archives
 

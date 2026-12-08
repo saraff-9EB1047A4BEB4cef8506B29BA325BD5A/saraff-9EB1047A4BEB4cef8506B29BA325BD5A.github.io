@@ -147,7 +147,7 @@ var options = new TwainXAcquireOptions {
 };
 ```
 
-The current implementation reports progress on the session thread. Use `Progress<T>` or marshal
+`Report` is called on the session thread. Use `Progress<T>` created on the UI thread or marshal
 manually if the handler touches UI.
 
 ## Disposal

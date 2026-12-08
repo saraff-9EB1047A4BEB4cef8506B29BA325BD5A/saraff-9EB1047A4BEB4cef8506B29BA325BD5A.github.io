@@ -33,7 +33,7 @@ Replace:
 with:
 
 ```xml
-<PackageReference Include="Saraff.TwainX" Version="1.0.33.756" />
+<PackageReference Include="Saraff.TwainX" Version="1.1.0" />
 ```
 
 The namespace/type names stay the same, so most C# code compiles unchanged. Verify package-level

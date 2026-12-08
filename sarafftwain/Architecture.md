@@ -76,9 +76,14 @@ The component exposes the usual operations directly:
 * `OpenDataSource()` / `CloseDataSource()`
 * `Acquire()`
 * capability get/set/reset methods
+* `FileSystem` operations (`DG_CONTROL / DAT_FILESYSTEM`) while the data source is open
 
 `Acquire()` is a shortcut for opening the DSM and the data source, enabling it and starting the
 TWAIN event flow.
+
+The file-system browse context belongs to the open data source: it is available between
+`OpenDataSource()` and `CloseDataSource()` and is reset when the source or DSM is closed.
+See [File System](./FileSystem.md).
 
 ## TWAIN 1.x and 2.x
 

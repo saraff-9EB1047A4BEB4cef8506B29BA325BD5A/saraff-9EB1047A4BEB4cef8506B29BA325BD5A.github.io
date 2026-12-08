@@ -17,6 +17,7 @@ cross-platform counterpart of [Saraff.Twain.NET](../sarafftwain/index.md).
 | **TWAIN** | 2.x / DS2 data sources only |
 | **Images** | `Stream` (no `System.Drawing.Image` dependency) |
 | **UI** | No WinForms/WPF dependency; `Parent` is `IntPtr` |
+| **File system** | `DG_CONTROL / DAT_FILESYSTEM` via `TwainX.FileSystem` (1.1.0+) |
 | **Async** | `TwainXAcquisitionSession.AcquireAsync()` |
 | **License** | LGPL-3.0-or-later |
 
@@ -122,12 +123,13 @@ dotnet add package Saraff.TwainX
 * [Getting Started](./GettingStarted.md) — sync and async first scan
 * [Async Acquisition](./AsyncAcquisition.md) — dedicated STA thread, `MaxImages`, cancellation
 * [Architecture](./Architecture.md) — components, session thread and event flow
-* [Samples](./Samples.md) - minimal, advanced and DI examples for 1.0.34
+* [Samples](./Samples.md) — example archives (built for 1.0.34, API-compatible with 1.1.0)
 
 ### Everyday use
 
 * [Threading and UI](./Threading.md) — `Acquire()` vs `AcquireAsync()`, `Parent`, event threads
 * [Images and Transfer](./TransferAndImages.md) — streams, ownership, transfer modes, progress
+* [File System](./FileSystem.md) — `DAT_FILESYSTEM` browsing and camera selection
 * [Image Pipeline](./ImagePipeline.md) — `IStreamProvider`, `IImageHandler`, `IImageFactory<T>`
 * [API Reference](./ApiReference.md) — public types at a glance
 
@@ -144,6 +146,7 @@ dotnet add package Saraff.TwainX
 * Native, Buffered Memory, Disk File and Memory File transfer modes
 * Stream-based image access with explicit ownership
 * Source enumeration and selection
+* File system access (`DG_CONTROL / DAT_FILESYSTEM`) for camera and file enumeration
 * ADF and duplex control through TWAIN capabilities
 * Extended image information
 * Synchronous `Acquire()` and asynchronous `AcquireAsync()`
@@ -163,7 +166,8 @@ the Windows `Saraff.Twain` product.
 
 ## Samples
 
-Current examples for `Saraff.TwainX 1.0.34` (source and published binaries):
+The downloadable examples (source and published binaries) were built for `Saraff.TwainX 1.0.34`;
+the APIs they demonstrate are unchanged in `1.1.0`:
 
 * [Minimal CLI]({% link download/Saraff.TwainX.Minimal.Cli.zip %})
 * [Minimal WinForms]({% link download/Saraff.TwainX.Minimal.WinForms.zip %})
@@ -176,7 +180,8 @@ Current examples for `Saraff.TwainX 1.0.34` (source and published binaries):
 * [DI WPF]({% link download/Saraff.TwainX.Di.Wpf.zip %})
 
 See [Samples](./Samples.md) for the feature matrix, run commands and the
-`net48` platform note.
+`net48` platform note. The archives predate `TwainX.FileSystem`; see
+[File System](./FileSystem.md) for the `1.1.0` `DAT_FILESYSTEM` API.
 
 ### Legacy archives
 

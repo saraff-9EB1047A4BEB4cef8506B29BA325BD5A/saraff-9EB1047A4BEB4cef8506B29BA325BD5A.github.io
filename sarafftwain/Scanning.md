@@ -216,11 +216,18 @@ this._twain.CustomDSData = settings;
 
 Custom DS data stores source-specific settings such as colour tables and calibration.
 
+## File system access
+
+Some sources, typically cameras, publish their storage through `DG_CONTROL / DAT_FILESYSTEM`. Use
+`twain.FileSystem` after `OpenDataSource()` to browse directories and select a camera before
+`Acquire()`. See [File System](./FileSystem.md) for the API, examples and error behaviour.
+
 ## API summary
 
 | Member | Meaning |
 |---|---|
 | `ImageCount` / `GetImage` | Acquired images in the current session |
+| `FileSystem` | `DG_CONTROL / DAT_FILESYSTEM` browsing and camera selection |
 | `SourceIndex` / `SourcesCount` | Available data sources |
 | `SelectSource()` | Show the TWAIN source selection dialog |
 | `SetDefaultSource()` / `GetDefaultSource()` | Default source management |
@@ -231,6 +238,7 @@ Custom DS data stores source-specific settings such as colour tables and calibra
 ## Next
 
 * [Image Pipeline](./ImagePipeline.md) — `IStreamProvider`, `IImageHandler` and `IImageFactory<T>`
+* [File System](./FileSystem.md) — `DAT_FILESYSTEM` browsing and camera selection
 * [Getting Started](./GettingStarted.md) — a complete WinForms example
 * [Architecture](./Architecture.md) — message filter and session internals
 * [Migration](./Migration.md) — from .NET 2.0 / old package versions

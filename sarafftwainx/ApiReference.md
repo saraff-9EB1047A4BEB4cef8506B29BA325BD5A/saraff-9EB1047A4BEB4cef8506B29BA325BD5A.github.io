@@ -19,6 +19,9 @@ Namespace: `Saraff.TwainX`
 | `Acquire()` | Synchronous acquisition |
 | `SourceIndex` / `SourcesCount` | Source information |
 | `GetSourceProductName(int)` / `GetSourceIdentity(int)` | Source details |
+| `GetIsSourceTwain2Compatible(int)` | `true` when the source advertises TWAIN 2.x / DS2 |
+| `SetDefaultSource(int)` / `GetDefaultSource()` | Select or query the default source |
+| `AppProductName` / `Language` / `Country` | Application identity used by the DSM |
 
 ### Settings
 
@@ -33,6 +36,34 @@ Namespace: `Saraff.TwainX`
 | `Capabilities` | Strongly typed capabilities |
 | `Palette` | Current palette |
 | `CustomDSData` | Source-specific custom data |
+
+### Capability operations
+
+| Member | Description |
+|---|---|
+| `IsCapSupported(TwCap)` | Supported actions (`TwQC` flags) |
+| `GetCap` / `GetCurrentCap` / `GetDefaultCap` | Read capability values |
+| `SetCap` / `SetConstraintCap` | Set values or constraints |
+| `ResetCap` / `ResetAllCap` | Reset one or all capabilities |
+
+### File system
+
+`FileSystem` exposes `DG_CONTROL / DAT_FILESYSTEM` while the data source is open.
+
+| Member | Description |
+|---|---|
+| `FileSystem` | Access to `DG_CONTROL / DAT_FILESYSTEM` |
+| `TwainFileSystem` | File-system operations for the open source |
+| `FileSystem.IsSupported` | `true` when the open source supports `DAT_FILESYSTEM` |
+| `ChangeDirectory(string)` | Change the current directory; returns its canonical name |
+| `GetInfo(string path = null)` | Entry information; `null` or empty queries the active browse context |
+| `GetFirstFile()` / `GetNextFile()` | Manual enumeration; `null` when empty or exhausted |
+| `CloseContext()` | Close the browse context |
+| `GetEntries()` / `GetCameras()` | Enumerate the current directory and close the context |
+| `TwainFileSystemEntry` | Path, type, size, free space, counters and timestamps |
+| `TwainFileType` | `Camera`, `CameraTop`, `CameraBottom`, `CameraPreview`, `Domain`, `Host`, `Directory`, `Image`, `Unknown` |
+
+See [File System](./FileSystem.md).
 
 ### Events
 
@@ -74,6 +105,13 @@ otherwise.
 | `MaxImages` | `null` | Page limit |
 | `DisableAfterAcquire` | `true` | Disable after first transfer |
 | `Progress` | `null` | `IProgress<TwainXAcquisitionProgress>` |
+
+### `TwainXAcquisitionProgress`
+
+| Member | Description |
+|---|---|
+| `PageNumber` | 1-based number of the transferred page |
+| `ImageInfo` | Metadata captured for the page, or `null` |
 
 ### `TwainXAcquisitionResult`
 

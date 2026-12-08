@@ -74,8 +74,8 @@ this product. Verify that the handle is valid and belongs to the calling UI thre
 
 ## Progress is not on the UI thread
 
-`TwainXAcquireOptions.Progress` is invoked on the session thread. Use `Progress<T>` created on the
-UI thread or marshal manually.
+`TwainXAcquireOptions.Progress.Report` is invoked on the session thread. Use `Progress<T>` created
+on the UI thread or marshal manually.
 
 ## Async cancellation does not interrupt a modal source UI
 
@@ -92,6 +92,23 @@ var result = session.AcquireAsync().Result;
 
 Prefer `await`. If you must block, do not block the UI thread that receives progress callbacks.
 
+## File system operations fail
+
+`TwainX.FileSystem` requires an open data source and a source that supports
+`DG_CONTROL / DAT_FILESYSTEM`:
+
+| Symptom | Cause / fix |
+|---|---|
+| `FileSystem.IsSupported` is `false` | The source is not open, or it does not list `DAT_FILESYSTEM` in `CAP_SUPPORTEDDATS` |
+| `InvalidOperationException` | The source is closed or the call is made from a different thread |
+| `TwainException` with `TwCC.SeqError` | `GetInfo()` without an active context, or a second enumeration while a context is active |
+| `GetFirstFile()` returns `null` | The current directory is empty |
+| `GetNextFile()` returns `null` | The current enumeration is finished |
+
+Use `GetEntries()` / `GetCameras()` to close the browse context automatically, or call
+`CloseContext()` after manual `GetFirstFile()` / `GetNextFile()` enumeration. See
+[File System](./FileSystem.md).
+
 ## Platform notes
 
 | Platform | Async acquisition |
@@ -106,5 +123,6 @@ Test with the exact DSM and source used in production.
 
 * [Async Acquisition](./AsyncAcquisition.md)
 * [Threading and UI](./Threading.md)
+* [File System](./FileSystem.md)
 * [Migration](./Migration.md)
 * [Samples](./Samples.md)
