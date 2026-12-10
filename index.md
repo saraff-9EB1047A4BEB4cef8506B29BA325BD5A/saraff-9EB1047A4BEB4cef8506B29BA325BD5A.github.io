@@ -15,6 +15,8 @@ Typed LINQ-style extensions for `Saraff.Twain.NET` (`net462`, `net8.0-windows`):
 Typed LINQ-style extensions for `Saraff.TwainX` (`netstandard2.0`): `XDsm`/`XDs` wrappers, typed capabilities, synchronous native/memory/file transfers and asynchronous `AcquireAsync` acquisition with progress and cancellation.
 - ## [Saraff.Twain.Aux](./sarafftwainaux/)
 Out-of-process host for Saraff.Twain.NET over JSON-RPC 2.0: TWAIN/DSM isolation, STA threading, native/memory/TIFF/file transfers and service impersonation.
+# [Saraff.Twain.Mcp]({% link sarafftwainmcp/index.md %})
+Saraff.Twain.Mcp is a Model Context Protocol (MCP) stdio server for TWAIN scanners and cameras. It lists devices, scans pages as PNG/JPEG/TIFF, captures camera photos and records short MP4 clips from a camera preview, with `aux`, `win32` and `twainx` backends on Windows and `twainx` on Linux.
 
 # [Saraff.Twain.DS]({% link sarafftwainds/index.md %})
 Saraff.Twain.DS is the skillful class library which allows you to design drivers (a Data Source) of flatbed scanner, web and digital camera and any other TWAIN device from .NET environment. You can use this library in your programs written in any programming languages compatible with .NET technology.
