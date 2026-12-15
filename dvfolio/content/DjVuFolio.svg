@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>DjVuFolio</title>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff5db"/>
+      <stop offset="1" stop-color="#d9c9a7"/>
+    </linearGradient>
+    <linearGradient id="cover" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#254968"/>
+      <stop offset="1" stop-color="#142940"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Two exposed sheets give the folio its stepped silhouette. -->
+  <g stroke="#102338" stroke-width="8" stroke-linejoin="round">
+    <path d="M29 15h106a13 13 0 0 1 13 13v145H29a13 13 0 0 1-13-13V28a13 13 0 0 1 13-13Z" fill="url(#paper)"/>
+    <path d="M51 34h106a13 13 0 0 1 13 13v155H51a13 13 0 0 1-13-13V47a13 13 0 0 1 13-13Z" fill="#82a4b9"/>
+    <path d="M74 54h103l46 46v123a14 14 0 0 1-14 14H74a14 14 0 0 1-14-14V68a14 14 0 0 1 14-14Z" fill="url(#cover)"/>
+    <path d="M177 54v36a10 10 0 0 0 10 10h36Z" fill="#b9dee9"/>
+  </g>
+
+  <!-- Three scan passes; the middle beam extends beyond the sheet. -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M92 124h83m-83 64h58" stroke="#60d9ee" stroke-width="13"/>
+    <path d="M86 156h153" stroke="#102338" stroke-width="24"/>
+    <path d="M86 156h153" stroke="#4af1ff" stroke-width="12"/>
+  </g>
+</svg>
