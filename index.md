@@ -34,7 +34,7 @@ Saraff.Tiff.NET is a dependency-free, low-level classic TIFF reader and writer f
 # [SARAFF DjVuFolio](./dvfolio/)
 SARAFF DjVuFolio is a DjVu page archiver for Windows and Linux: images and folders to `.djvu`, outline management, scanning, PDF import, OCR, and extraction with path restoration.
 # [DxTools](./dxtool/)
-DxTools is an open-source Windows 11 multi-monitor utility: monitor and window profiles, taskbars on secondary monitors, window controls, wallpapers, hotkeys, triggers and scripts.
+DxTools is a free open-source DisplayFusion alternative for Windows 11: monitor and window profiles, taskbars on secondary monitors, title-bar buttons, hotkeys, wallpapers, triggers and C# scripts.
 # [Saraff.ThreadingModel.NET](./saraffthread/)
 Saraff.ThreadingModel.NET is a single-threaded execution model for .NET: an STA dispatcher with a Win32 message pump, an interface proxy that marshals every call to that thread, and a DI-friendly message queue (`net462` and `net8.0-windows`).
 # [Saraff.VisualFoxpro.NET](./saraffvfp/)
