@@ -122,10 +122,17 @@ dvfolio print printer install
 dvfolio print watch --output D:\Printed --dpi 300
 ```
 
-`plan create|extract` показывают предпросмотр без записи, а `extract`
-поддерживает `--dry-run`, `--strip-root`/`--flat`, `--multipage`, `--sidecar`,
-`--keep-extension` и `--no-reencode`. Общие опции: `--jobs`, `--temp`,
-`--log`, `--progress`, `--yes`, `--backup`, `--quiet`, `--verbose`.
+Также доступны `info` и `test` (проверка архива), `plan create|extract`
+(предпросмотр без записи), `mkdir`, `rename`, `move`, `rm`, `scan`, `integrate`,
+`version` и `help`; подкоманды `languages list|add|remove`,
+`profiles list|import|export`, `print printer install|status|uninstall`,
+`print watch`, `print convert`. При извлечении пути восстанавливаются по
+умолчанию (отключается `--no-restore-paths`); `extract` поддерживает
+`--dry-run`, `--strip-root`/`--flat`, `--multipage`, `--sidecar`,
+`--keep-extension`, `--no-reencode`; для папок и добавления доступны
+`--sort name|date|size` и `--merge-policy merge|replace|suffix`. Общие опции:
+`--jobs`, `--temp`, `--log`, `--progress`, `--yes`, `--backup`, `--quiet`,
+`--verbose`.
 
 ## Виртуальный принтер (печать в DjVu)
 
@@ -195,6 +202,8 @@ dvfolio print printer uninstall
   (Windows/Linux): автоматическое определение возможностей устройства (DPI,
   режим, размер страницы, яркость/контраст, ADF, duplex, лимит страниц, UI
   драйвера), блокировка неподдерживаемых параметров и fallback TwainAux → TwainX;
+  источник «сканер» в мастере создания, сканирование в новый архив или
+  добавление страниц в текущий;
 - виртуальный принтер **SARAFF DjVuFolio**: печать из любого приложения
   перехватывается приёмником (`dvfolio print watch`, настройки UI) и
   автоматически упаковывается в новый `.djvu` или добавляется в существующий
@@ -213,10 +222,14 @@ dvfolio print printer uninstall
   экспорт отчёта; окно очереди и журнала доступно до открытия архива;
 - отмена и повтор отложенных правок (Ctrl+Z/Ctrl+Y), индикатор несохранённых
   изменений, сохранение (Ctrl+S) и «Сохранить как» без изменения исходника
-  (Ctrl+Shift+S), горячие клавиши;
-- RU/EN-локализация с переключением языка в настройках; пользовательские
-  профили сжатия в `%AppData%/SARAFF/DjVuFolio/profiles.json` (редактор в
-  настройках, CLI `profiles`);
+  (Ctrl+Shift+S), горячие клавиши (Ctrl+N/O/S/E, Ctrl+F, Ctrl+Shift+F, Insert,
+  Delete, F5, Space, F11, PgUp/PgDn, +/-, Ctrl+колесо);
+- RU/EN-локализация с переключением языка в настройках; настройки в
+  `%AppData%/SARAFF/DjVuFolio/settings.json` (язык, тема, профиль/DPI,
+  сканирование, PDF/OCR, интеграция), настройки виртуального принтера — в
+  `printing.json`; пользовательские профили сжатия в
+  `%AppData%/SARAFF/DjVuFolio/profiles.json` (редактор в настройках, CLI
+  `profiles list|import|export`);
 - прогресс и отмена операций, проверка архива (`test`, F5) и диагностика
   окружения (`doctor`);
 - интеграция с системой: контекстное меню Проводника для файлов и папок,
@@ -263,7 +276,8 @@ dvfolio print printer uninstall
 
 DjVuFolio использует `libdjvulibre`, native shim и утилиты DjVuLibre (`cjb2`,
 `c44`, `cpaldjvu`, `djvm`, `djvused`) для работы с форматом, но объединяет их
-в цельный настольный продукт с графическим интерфейсом, CLI и сканированием.
+в цельный настольный продукт с графическим интерфейсом, CLI, сканированием и
+виртуальным принтером.
 
 ## Требования
 
@@ -278,7 +292,9 @@ DjVuFolio использует `libdjvulibre`, native shim и утилиты DjV
   для `net10`/`net8`/`net48` в вариантах `x64` и `x86`;
 - нативные библиотеки PDFium, Tesseract и Leptonica для PDF/OCR (входят в
   Windows-пакет; в Linux используются системные пакеты или совместимые
-  библиотеки).
+  библиотеки);
+- для виртуального принтера: встроенный драйвер `Microsoft Print To PDF` на
+  Windows и CUPS (с `pkexec` для установки) на Linux.
 
 ## FAQ
 

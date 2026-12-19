@@ -120,10 +120,17 @@ dvfolio print printer install
 dvfolio print watch --output D:\Printed --dpi 300
 ```
 
-`plan create|extract` preview operations without writing, and `extract`
-supports `--dry-run`, `--strip-root`/`--flat`, `--multipage`, `--sidecar`,
-`--keep-extension` and `--no-reencode`. Common options: `--jobs`, `--temp`,
-`--log`, `--progress`, `--yes`, `--backup`, `--quiet`, `--verbose`.
+`info` and `test` (archive verification), `plan create|extract` (preview without
+writing), `mkdir`, `rename`, `move`, `rm`, `scan`, `integrate`, `version` and
+`help` are also available, along with the subcommands
+`languages list|add|remove`, `profiles list|import|export`,
+`print printer install|status|uninstall`, `print watch` and `print convert`.
+Extraction restores original paths by default (disable with `--no-restore-paths`);
+`extract` supports `--dry-run`, `--strip-root`/`--flat`, `--multipage`,
+`--sidecar`, `--keep-extension` and `--no-reencode`, while `--sort name|date|size`
+and `--merge-policy merge|replace|suffix` are available for folders and adding.
+Common options: `--jobs`, `--temp`, `--log`, `--progress`, `--yes`, `--backup`,
+`--quiet`, `--verbose`.
 
 ## Virtual printer (print to DjVu)
 
@@ -192,7 +199,9 @@ dvfolio print printer uninstall
 - scanning through TwainAux (Windows, out-of-process host) and TwainX
   (Windows/Linux): automatic device capability discovery (DPI, mode, page
   size, brightness/contrast, ADF, duplex, page limit, driver UI), unsupported
-  controls disabled and TwainAux → TwainX fallback;
+  controls disabled and TwainAux → TwainX fallback; the scanner is available as
+  a source in the Create Archive wizard, scanning into a new archive or adding
+  pages to the current one;
 - **SARAFF DjVuFolio** virtual printer: printing from any application is
   captured as PDF by the receiver (`dvfolio print watch`, UI settings) and
   automatically packed into a new `.djvu` or appended to an existing archive;
@@ -209,10 +218,15 @@ dvfolio print printer uninstall
   retry failed jobs, per-job log, open result and report export; the queue and
   journal windows are available before opening an archive;
 - undo/redo of pending edits (Ctrl+Z/Ctrl+Y), unsaved-changes indicator, save
-  (Ctrl+S) and Save As without modifying the source (Ctrl+Shift+S), hotkeys;
-- RU/EN localization with a language switch in settings; user compression
-  profiles in `%AppData%/SARAFF/DjVuFolio/profiles.json` (editor in settings,
-  CLI `profiles`);
+  (Ctrl+S) and Save As without modifying the source (Ctrl+Shift+S), hotkeys
+  (Ctrl+N/O/S/E, Ctrl+F, Ctrl+Shift+F, Insert, Delete, F5, Space, F11,
+  PgUp/PgDn, +/-, Ctrl+wheel);
+- RU/EN localization with a language switch in settings; settings in
+  `%AppData%/SARAFF/DjVuFolio/settings.json` (language, theme, profile/DPI,
+  scanning, PDF/OCR, integration) and virtual printer settings in
+  `printing.json`; user compression profiles in
+  `%AppData%/SARAFF/DjVuFolio/profiles.json` (editor in settings, CLI
+  `profiles list|import|export`);
 - operation progress and cancellation, archive verification (`test`, F5) and
   environment diagnostics (`doctor`);
 - shell integration: Explorer context menu for files and folders, Dolphin and
@@ -259,7 +273,8 @@ downloads against `SHA256SUMS.txt` in the release.
 
 DjVuFolio uses `libdjvulibre`, the native shim and DjVuLibre CLI tools (`cjb2`,
 `c44`, `cpaldjvu`, `djvm`, `djvused`) to work with the format, but combines them
-into a single desktop product with a GUI, CLI and scanning support.
+into a single desktop product with a GUI, CLI, scanning support and a virtual
+printer.
 
 ## Requirements
 
@@ -274,7 +289,9 @@ into a single desktop product with a GUI, CLI and scanning support.
   for `net10`/`net8`/`net48` in `x64` and `x86` variants;
 - PDFium, Tesseract and Leptonica native libraries for PDF/OCR features
   (bundled in the Windows package; system packages or compatible libraries on
-  Linux).
+  Linux);
+- for the virtual printer: the built-in `Microsoft Print To PDF` driver on
+  Windows and CUPS (with `pkexec` for installation) on Linux.
 
 ## FAQ
 
