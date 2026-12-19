@@ -2,7 +2,7 @@
 layout: default
 title: SARAFF DjVuFolio
 lang: en
-description: "SARAFF DjVuFolio is a free DjVu page archiver for Windows and Linux: create .djvu from images, folders, PDF and scanners, manage a hierarchical outline, run OCR and text search, export to PDF and TIFF, and extract pages with path restoration."
+description: "SARAFF DjVuFolio is a free DjVu page archiver for Windows and Linux: create .djvu from images, folders, PDF and scanners, manage a hierarchical outline, run OCR and text search, print to DjVu from any application via a virtual printer, export to PDF and TIFF, and extract pages with path restoration."
 image: /dvfolio/content/social-card.jpg
 translations:
   - lang: ru
@@ -19,7 +19,7 @@ schema:
   applicationCategory: "UtilitiesApplication"
   operatingSystem: "Windows 10/11 x64, Linux x64"
   inLanguage: "en"
-  description: "Free DjVu page archiver: create .djvu from images, folders, PDF and scanners, manage the outline, scan with TWAIN, run OCR and text search, export to PDF and multipage TIFF, and extract pages with path restoration."
+  description: "Free DjVu page archiver: create .djvu from images, folders, PDF and scanners, manage the outline, scan with TWAIN, run OCR and text search, print to DjVu from any application via a virtual printer, export to PDF and multipage TIFF, and extract pages with path restoration."
   url: "https://saraff-9eb1047a4beb4cef8506b29ba325bd5a.github.io/dvfolio/en/"
   downloadUrl: "https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.DjVu.Archiver/releases/latest"
   license: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
@@ -50,8 +50,9 @@ schema:
 **SARAFF DjVuFolio** is a free DjVu page archiver for Windows and Linux. It builds
 bundled `.djvu` documents from images, folders, PDF and scanners, manages the
 archive outline as an internal file system, recognizes text with OCR and searches
-it, exports archives to PDF and multipage TIFF, and extracts pages with original
-path restoration.
+it, prints from any application to `.djvu` via a virtual printer, exports
+archives to PDF and multipage TIFF, and extracts pages with original path
+restoration.
 
 <p align="center">
   <a href="https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.DjVu.Archiver/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20x64-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Download SARAFF DjVuFolio for Windows x64"></a>
@@ -96,8 +97,10 @@ dvfolio doctor
 In the GUI use "Create from files", "Create from folder" or the scanner source,
 then manage the archive tree and outline, add files and PDF, run OCR, search the
 text layer or export the result. The UI includes undo/redo (Ctrl+Z/Ctrl+Y), a
-job queue and "Copy as CLI command". `dvfolio doctor` reports the availability
-of DjVuLibre, the native shim and other dependencies.
+job queue and "Copy as CLI command". Printing from any application to `.djvu` is
+available via the **SARAFF DjVuFolio** virtual printer ("Settings → Virtual
+printer" or `dvfolio print`). `dvfolio doctor` reports the availability of
+DjVuLibre, the native shim and other dependencies.
 
 ## CLI
 
@@ -113,12 +116,45 @@ dvfolio export-text out.djvu book.txt --node "Документы" --page-markers
 dvfolio languages list
 dvfolio profiles list
 dvfolio integrate status
+dvfolio print printer install
+dvfolio print watch --output D:\Printed --dpi 300
 ```
 
 `plan create|extract` preview operations without writing, and `extract`
 supports `--dry-run`, `--strip-root`/`--flat`, `--multipage`, `--sidecar`,
 `--keep-extension` and `--no-reencode`. Common options: `--jobs`, `--temp`,
 `--log`, `--progress`, `--yes`, `--backup`, `--quiet`, `--verbose`.
+
+## Virtual printer (print to DjVu)
+
+Printing from any application is converted to `.djvu` automatically:
+
+```text
+dvfolio print printer install
+dvfolio print watch --output D:\Printed --dpi 300
+dvfolio print watch --archive archive.djvu --at "Printed" --ocr
+dvfolio print convert input.pdf --output D:\Printed
+dvfolio print printer status
+dvfolio print printer uninstall
+```
+
+- `print printer install` creates the **SARAFF DjVuFolio** printer: on Windows
+  it uses the built-in `Microsoft Print To PDF` driver with a local file port
+  `PrintInbox\print.pdf` (UAC confirmation is required); on Linux it installs a
+  CUPS `dvfolio` backend and PPD (via `pkexec`, or run as root). On Windows the
+  driver writes to a single fixed file, so concurrently submitted jobs may
+  overwrite each other — print one job at a time (on Linux every job gets a
+  unique name);
+- `print watch` monitors the inbox (default
+  `%AppData%\SARAFF\DjVuFolio\PrintInbox`, on Linux the user configuration
+  directory) and converts ready PDFs into a new archive in `--output` or appends
+  pages to `--archive --at <folder>`; `--once` processes current files once,
+  `--keep-source` keeps the source PDFs;
+- Settings → Virtual printer enables print receiving and installs/removes the
+  printer; when enabled, the GUI starts the receiver on launch; settings are
+  stored in `printing.json`;
+- failed jobs are moved to `PrintInbox\failed` with a matching `.error.txt`;
+  successful jobs are deleted (or stored in `processed`).
 
 ## Features
 
@@ -157,6 +193,9 @@ supports `--dry-run`, `--strip-root`/`--flat`, `--multipage`, `--sidecar`,
   (Windows/Linux): automatic device capability discovery (DPI, mode, page
   size, brightness/contrast, ADF, duplex, page limit, driver UI), unsupported
   controls disabled and TwainAux → TwainX fallback;
+- **SARAFF DjVuFolio** virtual printer: printing from any application is
+  captured as PDF by the receiver (`dvfolio print watch`, UI settings) and
+  automatically packed into a new `.djvu` or appended to an existing archive;
 - scanned-page preview with rotation, deletion, reordering and
   brightness/contrast adjustments; cancelling a scan preserves already
   acquired pages;
@@ -213,6 +252,7 @@ downloads against `SHA256SUMS.txt` in the release.
 | PDF and multipage TIFF export | Yes | No, DjVu only | Usually no |
 | Text layer search and text export | Yes (CLI and GUI) | Manual via `djvused` | No |
 | Job queue with pause and retry | Yes | No | No |
+| Print from any application to DjVu (virtual printer) | Yes (`print printer install`, `print watch`) | No | Usually no |
 | Editing without a full rebuild | Yes, unchanged pages are copied | Manual | No |
 | Works without uploading documents to the cloud | Yes | Yes | Depends on the service |
 | License | GPL-2.0-or-later, free | GPL-2.0 | Varies |
@@ -272,6 +312,14 @@ Yes. The Create Archive wizard and the CLI (`--mode per-file`, `mirror`,
 `per-folder`) provide "one document per file", "folder mirror" and "one
 document per folder" modes.
 
+**Can I print documents straight to DjVu?**
+Yes. The **SARAFF DjVuFolio** virtual printer (`dvfolio print printer install`,
+"Settings → Virtual printer") prints from any application to PDF, and the
+receiver (`dvfolio print watch` or the background receiver in the GUI) packs the
+jobs into a new `.djvu` or appends pages to an existing archive. On Windows
+print one job at a time because the driver writes to a single file; on Linux
+every job gets a unique name.
+
 **What happens when a scan is cancelled?**
 Already acquired pages are preserved and opened in a preview window where they
 can be rotated, reordered, deleted, adjusted for brightness/contrast or saved
@@ -322,6 +370,9 @@ Dolphin/Nautilus integration and scanning via TwainX are available on Linux.
   effect at the next progress report.
 - Page size, brightness, and contrast availability during scanning depends on
   TWAIN driver capabilities.
+- On Windows the virtual printer uses a single fixed `print.pdf` file:
+  concurrently submitted jobs may overwrite each other — print one job at a time
+  (on Linux every job gets a unique name).
 - Windows 11 shows classic registry context-menu verbs under
   "Show more options"; classic verbs receive one item while Linux Dolphin
   actions pass the whole selection (quick create uses the first source).
