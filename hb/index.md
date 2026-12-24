@@ -461,6 +461,8 @@ Server Express/SQL Server.
 
 ## Документация
 
+- [Руководство пользователя](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/USER-GUIDE.md)
+- [User guide (English)](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/USER-GUIDE.en.md)
 - [README на русском](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/README.md)
 - [README in English](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/README.en.md)
 - [Обзор проекта и миграции](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/PROJECT-OVERVIEW.md)

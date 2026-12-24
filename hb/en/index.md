@@ -470,6 +470,8 @@ providers.
 
 - [README in English](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/README.en.md)
 - [README на русском](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/README.md)
+- [User guide](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/USER-GUIDE.en.md)
+- [Руководство пользователя (русский)](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/USER-GUIDE.md)
 - [Project overview and migration notes](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/blob/main/docs/PROJECT-OVERVIEW.md)
 - [Architecture decision records (ADR)](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/tree/main/docs/adr)
 - [Implementation plans](https://github.com/saraff-9EB1047A4BEB4cef8506B29BA325BD5A/Saraff.HB/tree/main/docs/plans)
