@@ -35,6 +35,8 @@ Saraff.Tiff.NET is a dependency-free, low-level classic TIFF reader and writer f
 SARAFF DjVuFolio is a DjVu page archiver for Windows and Linux: images and folders to `.djvu`, outline management, scanning, PDF import, OCR, and extraction with path restoration.
 # [DxTools](./dxtool/)
 DxTools is a free open-source DisplayFusion alternative for Windows 11: monitor and window profiles, taskbars on secondary monitors, title-bar buttons, hotkeys, wallpapers, triggers and C# scripts.
+# [HomeBuh HB](./hb/)
+HomeBuh HB is a free personal accounting system for Windows: accounts and categories, income and expenses, currencies and exchange rates (CBR RF, NBRB), deposits, liabilities, reports and OLAP analytics, a WinForms client, an HTTP server and a web client.
 # [Saraff.ThreadingModel.NET](./saraffthread/)
 Saraff.ThreadingModel.NET is a single-threaded execution model for .NET: an STA dispatcher with a Win32 message pump, an interface proxy that marshals every call to that thread, and a DI-friendly message queue (`net462` and `net8.0-windows`).
 # [Saraff.VisualFoxpro.NET](./saraffvfp/)

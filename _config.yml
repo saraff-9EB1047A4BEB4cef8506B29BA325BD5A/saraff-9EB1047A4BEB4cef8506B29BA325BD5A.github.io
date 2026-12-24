@@ -16,7 +16,7 @@
 title: SARAFF SOFTWARE
 description: >-
   Open-source .NET applications and components by SARAFF: TWAIN, TIFF,
-  DjVuFolio, DxTools, IoC, threading and related developer tools.
+  DjVuFolio, DxTools, HomeBuh, IoC, threading and related developer tools.
 # baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://saraff-9eb1047a4beb4cef8506b29ba325bd5a.github.io"
 lang: en-US
